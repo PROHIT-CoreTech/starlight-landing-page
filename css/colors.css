@@ -1,0 +1,63 @@
+/* ==========================================================================
+   Color Palette — Blue Family + Red Highlighter + White & Light Grey
+   Edit any token below to update colors globally across the entire site.
+   ========================================================================== */
+
+:root {
+  /* --- Blue Family (Primary Brand) --- */
+  --blue-950: #0b1f3a; /* Deep midnight navy (footer) */
+  --blue-900: #0f2d59; /* Primary brand blue (buttons, dark section, stats) */
+  --blue-800: #163e75; /* Hover state on primary blue */
+  --blue-700: #1e5194; /* Subtle divider on dark navy */
+  --blue-600: #2b62ad; /* Top border accent on blue cards */
+  --blue-200: #c8d7ec; /* Light blue text/icons on dark navy */
+  --blue-100: #ebf1f8; /* Soft ice-blue tint surface */
+  --blue-50: #f4f7fb;  /* Subtle hover tint on white buttons */
+
+  /* --- Red Highlighter (Accent & Alerts) --- */
+  --red-600: #d62828;  /* Primary red highlighter */
+  --red-700: #b51f1f;  /* Hover state on red accents */
+  --red-100: #fdecec;  /* Soft red tint for error banners */
+  --red-50: #fff7f7;   /* Subtle invalid input background */
+
+  /* --- Neutrals (White & Light Grey Alternating Backgrounds) --- */
+  --white: #ffffff;
+  --gray-50: #f5f6f8;  /* Alternate section background (light grey) */
+  --gray-100: #eceff3; /* Subtle hover surface on light grey */
+  --gray-200: #dce1e8; /* Crisp borders & horizontal dividers */
+  --gray-300: #c2d1e6; /* Map continents (cool blue-grey) */
+  --gray-600: #5e6673; /* Muted body & secondary copy */
+  --gray-700: #4a5260; /* Client wordmarks */
+  --gray-900: #141a24; /* Primary dark ink text */
+
+  /* --- Semantic Theme Aliases --- */
+  --color-bg: var(--white);
+  --color-bg-alt: var(--gray-50);
+  --color-surface-card: var(--white);
+  --color-surface-hover: var(--gray-100);
+  --color-surface-tint: var(--blue-100);
+  --color-surface-tint-hover: var(--blue-50);
+
+  --color-utility-bg: var(--gray-50);
+  --color-utility-text: var(--gray-600);
+
+  --color-brand: var(--blue-900);
+  --color-brand-hover: var(--blue-800);
+  --color-brand-dark: var(--blue-950);
+  --color-brand-soft: var(--blue-200);
+  --color-brand-border: var(--blue-600);
+  --color-brand-divider: var(--blue-700);
+
+  --color-highlight: var(--red-600);
+  --color-highlight-hover: var(--red-700);
+  --color-highlight-soft: var(--red-100);
+  --color-highlight-bg: var(--red-50);
+
+  --color-text: var(--gray-900);
+  --color-text-muted: var(--gray-600);
+  --color-text-wordmark: var(--gray-700);
+  --color-text-inverse: var(--white);
+
+  --color-border: var(--gray-200);
+  --color-error: var(--red-600);
+}

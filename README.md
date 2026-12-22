@@ -21,7 +21,9 @@ Static HTML, CSS, and JavaScript website (COSIGN Modular Sign Systems) structure
 │   ├── 09-project-enquiry.html # Enquiry invitation + form
 │   └── 10-footer.html          # Directory, offices & legal footer
 ├── css/                        # Modular stylesheet per section
-│   ├── base.css                # Reset, tokens, container, helpers
+│   ├── colors.css              # Color palette tokens (Blue family, Red highlighter, White & Grey)
+│   ├── typography.css          # Font families, weights & type scale tokens
+│   ├── base.css                # Reset, layout container & helpers
 │   ├── header.css
 │   ├── hero.css
 │   ├── product-range.css

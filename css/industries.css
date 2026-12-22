@@ -1,4 +1,4 @@
-/* Industries we serve (Figma: 1440 x 818, padding 72px, gap 64px, #F6F6F4) */
+/* Industries we serve (1440 x 818, padding 72px, gap 64px, var(--color-utility-bg)) */
 .industries {
   width: 100%;
   background-color: var(--color-utility-bg);
@@ -39,7 +39,7 @@
   display: inline-block;
   width: 18px;
   height: 3px;
-  background-color: var(--color-brand);
+  background-color: var(--color-highlight);
   flex-shrink: 0;
 }
 
@@ -119,7 +119,7 @@
 
 .industry-link:hover,
 .industry-link:focus-visible {
-  background-color: #ecebef;
+  background-color: var(--color-surface-hover);
 }
 
 .industry-link:hover .industry-icon,
@@ -165,7 +165,7 @@
   width: 100%;
   height: 510px;
   overflow: hidden;
-  background-color: #e9e6e2;
+  background-color: var(--color-bg-alt);
 }
 
 .featured-industry-media img {
@@ -196,7 +196,7 @@
 
 .industry-feature:hover,
 .industry-feature:focus-visible {
-  background-color: #fcfcfd;
+  background-color: var(--color-surface-tint-hover);
 }
 
 .industry-feature:focus-visible {
@@ -223,7 +223,7 @@
 }
 
 .feature-arrow {
-  color: var(--color-brand);
+  color: var(--color-highlight);
   flex-shrink: 0;
 }
 

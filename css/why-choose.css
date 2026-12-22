@@ -1,4 +1,4 @@
-/* Why choose Cosign (Figma: 1440 x 426, padding 72px, gap 40px, #452166) */
+/* Why choose Cosign (Figma: 1440 x 426, padding 72px, gap 40px, var(--color-brand)) */
 .why-choose {
   width: 100%;
   background-color: var(--color-brand);
@@ -38,7 +38,7 @@
   display: inline-block;
   width: 18px;
   height: 3px;
-  background-color: #d2c6dd;
+  background-color: var(--color-highlight);
   flex-shrink: 0;
 }
 
@@ -50,7 +50,7 @@
   line-height: 13px;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: #d2c6dd;
+  color: var(--color-brand-soft);
   white-space: nowrap;
 }
 
@@ -79,14 +79,14 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 20px;
-  border-top: 1px solid #78588f;
+  border-top: 1px solid var(--color-brand-border);
 }
 
 .reason-icon {
   display: block;
   width: 28px;
   height: 28px;
-  color: #d2c6dd;
+  color: var(--color-brand-soft);
   flex-shrink: 0;
 }
 
@@ -105,5 +105,5 @@
   font-weight: 400;
   font-size: 14px;
   line-height: 1.7;
-  color: #d2c6dd;
+  color: var(--color-brand-soft);
 }

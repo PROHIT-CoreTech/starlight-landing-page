@@ -9,7 +9,7 @@
   max-width: 1440px;
   min-height: 490px;
   margin: 0 auto;
-  padding: 0 72px 96px;
+  padding: 80px 72px 96px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -49,7 +49,7 @@
 
 .resource-card:hover,
 .resource-card:focus-visible {
-  background-color: #eeecf0;
+  background-color: var(--color-surface-hover);
 }
 
 .resource-card:focus-visible {
@@ -125,7 +125,7 @@
 }
 
 .resource-arrow {
-  color: var(--color-brand);
+  color: var(--color-highlight);
   flex-shrink: 0;
 }
 

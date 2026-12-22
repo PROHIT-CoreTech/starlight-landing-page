@@ -1,7 +1,7 @@
 /* Our clients (Figma: 1440 x 402, padding 80px 72px, gap 36px) */
 .our-clients {
   width: 100%;
-  background-color: var(--color-bg);
+  background-color: var(--color-bg-alt);
 }
 
 .our-clients-inner {
@@ -68,7 +68,7 @@
   line-height: 29px;
   text-align: center;
   letter-spacing: -0.8px;
-  color: #5c5861;
+  color: var(--color-text-wordmark);
   transition: color 0.18s ease;
 }
 

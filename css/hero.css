@@ -37,7 +37,7 @@
   line-height: 1.2;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-brand);
+  color: var(--color-highlight);
   margin-bottom: 36px;
 }
 
@@ -45,7 +45,7 @@
   display: inline-block;
   width: 18px;
   height: 2px;
-  background-color: var(--color-brand);
+  background-color: var(--color-highlight);
   flex-shrink: 0;
 }
 
@@ -60,7 +60,7 @@
 }
 
 .hero-title-accent {
-  color: var(--color-brand);
+  color: var(--color-highlight);
 }
 
 .hero-description {
@@ -123,7 +123,7 @@
 .hero-btn-secondary:hover,
 .hero-btn-secondary:focus-visible {
   border-color: var(--color-brand);
-  background-color: #faf9fb;
+  background-color: var(--color-surface-tint-hover);
 }
 
 .hero-btn:focus-visible {
@@ -188,7 +188,7 @@
 
 .hero-card:hover,
 .hero-card:focus-visible {
-  background-color: #faf9fb;
+  background-color: var(--color-surface-tint-hover);
 }
 
 .hero-card:focus-visible {
@@ -222,7 +222,7 @@
 }
 
 .hero-card-arrow {
-  color: var(--color-brand);
+  color: var(--color-highlight);
 }
 
 .hero-card:hover .hero-card-arrow,
@@ -233,7 +233,7 @@
 /* Brand credentials strip (Figma: top 778px, height 117px, padding 30px 72px, gap 64px) */
 .brand-credentials {
   width: 100%;
-  background-color: var(--color-bg);
+  background-color: var(--color-bg-alt);
   border-width: 1px 0;
   border-style: solid;
   border-color: var(--color-border);

@@ -132,7 +132,7 @@
 
   .more-from-cosign-inner {
     min-height: auto;
-    padding: 0 clamp(20px, 5vw, 72px) 64px;
+    padding: 64px clamp(20px, 5vw, 72px);
   }
 
   .more-heading {
@@ -186,8 +186,8 @@
     left: 0;
     right: 0;
     background-color: var(--color-bg);
-    border-top: 1px solid #ececef;
-    border-bottom: 1px solid #ececef;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
     padding: 20px clamp(20px, 5vw, 72px);
     z-index: 20;
   }
@@ -456,7 +456,7 @@
   }
 
   .brand-logo img {
-    width: 148px;
-    height: auto;
+    height: 44px;
+    width: auto;
   }
 }

@@ -1,7 +1,7 @@
-/* Project enquiry (Figma: 1440 x 913, padding 80px 72px, gap 96px, #F1EDF5) */
+/* Project enquiry (1440 x 913, padding 80px 72px, gap 96px, var(--color-bg-alt)) */
 .project-enquiry {
   width: 100%;
-  background-color: #f1edf5;
+  background-color: var(--color-bg-alt);
 }
 
 .project-enquiry-inner {
@@ -68,10 +68,10 @@
 .step-number {
   font-family: var(--font-sans);
   font-style: normal;
-  font-weight: 400;
+  font-weight: 600;
   font-size: 12px;
   line-height: 15px;
-  color: var(--color-brand);
+  color: var(--color-highlight);
   min-width: 16px;
 }
 
@@ -306,7 +306,7 @@
 }
 
 .quantity-option.is-selected {
-  background-color: #f1edf5;
+  background-color: var(--color-surface-tint);
   border-color: var(--color-brand);
 }
 
@@ -437,7 +437,7 @@
   line-height: 1.5;
   padding: 12px 16px;
   border-left: 3px solid var(--color-brand);
-  background-color: #f1edf5;
+  background-color: var(--color-surface-tint);
   color: var(--color-brand);
 }
 
@@ -446,9 +446,9 @@
 }
 
 .form-status.is-error {
-  border-left-color: #9e2a2b;
-  background-color: #fbf3f3;
-  color: #9e2a2b;
+  border-left-color: var(--color-error);
+  background-color: var(--color-highlight-soft);
+  color: var(--color-error);
 }
 
 /* Inline validation states */
@@ -465,7 +465,7 @@
   font-weight: 400;
   font-size: 11px;
   line-height: 15px;
-  color: #9e2a2b;
+  color: var(--color-error);
 }
 
 .field-error.is-visible {
@@ -474,11 +474,11 @@
 
 .field-input.is-invalid,
 .field-input.is-invalid:focus {
-  border-color: #9e2a2b;
-  background-color: #fffafa;
+  border-color: var(--color-error);
+  background-color: var(--color-highlight-bg);
 }
 
 .consent-input.is-invalid + .consent-checkbox {
-  border-color: #9e2a2b;
-  background-color: #fffafa;
+  border-color: var(--color-error);
+  background-color: var(--color-highlight-bg);
 }

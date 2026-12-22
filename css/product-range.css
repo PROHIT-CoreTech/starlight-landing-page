@@ -30,7 +30,7 @@
   display: inline-block;
   width: 18px;
   height: 2px;
-  background-color: var(--color-brand);
+  background-color: var(--color-highlight);
   flex-shrink: 0;
 }
 
@@ -131,7 +131,7 @@
 .product-tab.is-active {
   font-weight: 500;
   color: var(--color-brand);
-  border-bottom-color: var(--color-brand);
+  border-bottom-color: var(--color-highlight);
 }
 
 /* 4-column product grid (306 x 236 images, 24px col gap, 40px row gap) */
@@ -159,7 +159,7 @@
   width: 100%;
   aspect-ratio: 306 / 236;
   overflow: hidden;
-  background-color: #f4f3f1;
+  background-color: var(--color-bg-alt);
 }
 
 .product-card-media img {
@@ -212,7 +212,7 @@
 }
 
 .product-card-arrow {
-  color: var(--color-brand);
+  color: var(--color-highlight);
   flex-shrink: 0;
 }
 
