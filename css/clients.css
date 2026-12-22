@@ -1,0 +1,77 @@
+/* Our clients (Figma: 1440 x 402, padding 80px 72px, gap 36px) */
+.our-clients {
+  width: 100%;
+  background-color: var(--color-bg);
+}
+
+.our-clients-inner {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 402px;
+  margin: 0 auto;
+  padding: 80px 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 36px;
+}
+
+.client-intro {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.clients-heading {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 25px;
+  line-height: 30px;
+  letter-spacing: -0.5px;
+  color: var(--color-text);
+}
+
+.client-wordmarks {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+}
+
+.client-row {
+  width: 100%;
+  min-height: 88px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0;
+  gap: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.client-row-bottom {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.client-name {
+  flex: 1 1 0;
+  min-width: 0;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 29px;
+  text-align: center;
+  letter-spacing: -0.8px;
+  color: #5c5861;
+  transition: color 0.18s ease;
+}
+
+.client-name:hover {
+  color: var(--color-brand);
+}

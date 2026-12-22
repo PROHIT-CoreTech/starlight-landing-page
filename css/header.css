@@ -1,0 +1,190 @@
+/* Utility navigation bar (Figma: 1440 x 36, #F6F6F4, padding-inline 72px, radius 0) */
+.utility-bar {
+  width: 100%;
+  background-color: var(--color-utility-bg);
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.utility-bar-inner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 36px;
+  padding-block: 0;
+}
+
+.utility-tagline,
+.company-nav-link {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 11px;
+  line-height: normal;
+  letter-spacing: 0;
+  color: var(--color-utility-text);
+  white-space: nowrap;
+}
+
+.company-nav-list {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.company-nav-link {
+  display: inline-block;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.company-nav-link:hover,
+.company-nav-link:focus-visible {
+  color: var(--color-brand);
+}
+
+.company-nav-link:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+}
+
+/* Main navbar */
+.navbar {
+  width: 100%;
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 96px;
+  padding-block: 16px;
+  position: relative;
+}
+
+/* Cosign brand logo */
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-logo img {
+  display: block;
+  width: 184px;
+  height: 64px;
+  object-fit: contain;
+}
+
+/* Product navigation (Figma: Horizontal Auto layout, Gap 24px, Padding 0, Radius 0) */
+.product-nav {
+  display: flex;
+  align-items: center;
+}
+
+.product-nav-list {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.product-nav-link {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: normal;
+  letter-spacing: 0;
+  color: var(--color-text);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+
+.product-nav-link:hover,
+.product-nav-link:focus-visible,
+.product-nav-link.is-active {
+  color: var(--color-brand);
+}
+
+.product-nav-link:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 4px;
+}
+
+/* Enquire now action button (176 x 52px, #452166, sharp corners) */
+.btn-enquire {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 176px;
+  height: 52px;
+  padding-inline: 24px;
+  background-color: var(--color-brand);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0;
+  text-decoration: none;
+  border-radius: 0;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease;
+}
+
+.btn-enquire:hover,
+.btn-enquire:focus-visible {
+  background-color: var(--color-brand-hover);
+}
+
+.btn-enquire:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+}
+
+.btn-arrow {
+  display: block;
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+
+.btn-enquire:hover .btn-arrow,
+.btn-enquire:focus-visible .btn-arrow {
+  transform: translate(2px, -2px);
+}
+
+
+/* Mobile menu button */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-text);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+

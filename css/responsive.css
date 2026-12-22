@@ -1,0 +1,462 @@
+@media (max-width: 1280px) {
+  .hero-main-inner {
+    padding: 24px clamp(20px, 5vw, 72px) 48px;
+    gap: 32px;
+    min-height: auto;
+  }
+
+  .hero-title {
+    font-size: clamp(40px, 4.8vw, 64px);
+  }
+
+  .hero-media {
+    flex: 1 1 52%;
+    width: auto;
+    height: auto;
+    aspect-ratio: 754 / 574;
+  }
+
+  .hero-card {
+    left: 3.183%;
+    bottom: 4.181%;
+    width: 47.745%;
+    height: 13.24%;
+    min-height: 60px;
+    min-width: 220px;
+    padding: 12px 18px;
+  }
+}
+
+@media (max-width: 1120px) {
+  .brand-credentials-inner {
+    padding: 28px clamp(20px, 5vw, 72px);
+    gap: 36px;
+  }
+
+  .credentials-statement {
+    flex: 0 0 320px;
+    max-width: 320px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .product-range-inner {
+    min-height: auto;
+    padding: 64px clamp(20px, 5vw, 72px);
+    gap: 32px;
+  }
+
+  .product-range-title {
+    font-size: clamp(32px, 4vw, 48px);
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 32px;
+  }
+
+  .industries-inner {
+    min-height: auto;
+    padding: 64px clamp(20px, 5vw, 72px);
+    gap: 40px;
+  }
+
+  .industry-discovery {
+    flex: 0 0 42%;
+    width: auto;
+  }
+
+  .industry-heading {
+    font-size: clamp(32px, 3.6vw, 44px);
+    letter-spacing: -0.035em;
+  }
+
+  .featured-industry-media {
+    height: auto;
+    aspect-ratio: 692 / 510;
+  }
+
+  .about-cosign-inner {
+    min-height: auto;
+    padding: 64px clamp(20px, 5vw, 72px);
+    gap: 48px;
+  }
+
+  .global-presence {
+    flex: 0 0 48%;
+    width: auto;
+    min-height: auto;
+  }
+
+  .cosign-world-map {
+    height: auto;
+    aspect-ratio: 556 / 220;
+  }
+
+  .about-heading {
+    font-size: clamp(32px, 3.6vw, 44px);
+    letter-spacing: -0.035em;
+  }
+
+  .why-choose-inner {
+    min-height: auto;
+    padding: 64px clamp(20px, 5vw, 72px);
+  }
+
+  .why-heading {
+    font-size: clamp(32px, 3.6vw, 44px);
+    letter-spacing: -0.035em;
+  }
+
+  .why-reasons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .our-clients-inner {
+    min-height: auto;
+    padding: 64px clamp(20px, 5vw, 72px);
+  }
+
+  .client-row {
+    flex-wrap: wrap;
+    min-height: auto;
+    padding-block: 24px;
+    gap: 20px 16px;
+  }
+
+  .client-name {
+    flex: 1 1 160px;
+    font-size: 20px;
+  }
+
+  .more-from-cosign-inner {
+    min-height: auto;
+    padding: 0 clamp(20px, 5vw, 72px) 64px;
+  }
+
+  .more-heading {
+    font-size: clamp(32px, 3.6vw, 44px);
+    letter-spacing: -0.035em;
+  }
+
+  .more-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-enquiry-inner {
+    min-height: auto;
+    padding: 64px clamp(20px, 5vw, 72px);
+    gap: 48px;
+  }
+
+  .project-invitation {
+    flex: 0 0 38%;
+    width: auto;
+  }
+
+  .enquiry-heading {
+    font-size: clamp(32px, 3.6vw, 44px);
+    letter-spacing: -0.035em;
+  }
+
+  .site-footer-inner {
+    min-height: auto;
+    padding: 56px clamp(20px, 5vw, 72px) 24px;
+  }
+
+  .footer-directory {
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+
+  .footer-visit {
+    flex: 1 1 260px;
+    width: auto;
+  }
+
+  .closing-statement {
+    font-size: clamp(28px, 3.4vw, 42px);
+    line-height: 1.2;
+  }
+  .product-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--color-bg);
+    border-top: 1px solid #ececef;
+    border-bottom: 1px solid #ececef;
+    padding: 20px clamp(20px, 5vw, 72px);
+    z-index: 20;
+  }
+
+  .product-nav.is-open {
+    display: block;
+  }
+
+  .product-nav-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .btn-enquire {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 960px) {
+  .brand-credentials-inner {
+    flex-wrap: wrap;
+    gap: 24px 32px;
+  }
+
+  .credentials-statement {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .credential {
+    flex: 1 1 140px;
+  }
+
+  .product-range-subrow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .industries-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .industry-discovery {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .about-cosign-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+  }
+
+  .global-presence {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .why-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .why-heading {
+    flex: 0 0 auto;
+  }
+
+  .client-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .more-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .project-enquiry-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .project-invitation {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .footer-statement {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .hero-main-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+
+  .hero-copy {
+    flex: 0 0 auto;
+    padding-top: 12px;
+  }
+
+  .hero-media {
+    flex: 0 0 auto;
+    width: 100%;
+    aspect-ratio: 754 / 574;
+  }
+
+  .hero-card {
+    left: 3.183%;
+    bottom: 4.181%;
+    width: 47.745%;
+    height: 13.24%;
+    min-height: 54px;
+    min-width: 0;
+    padding: 8px 14px;
+  }
+
+  .hero-card-eyebrow {
+    font-size: 9px;
+  }
+
+  .hero-card-title {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 720px) {
+  .utility-bar-inner {
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 6px;
+    padding-block: 8px;
+  }
+
+  .company-nav-list {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-eyebrow {
+    margin-bottom: 20px;
+  }
+
+  .hero-description {
+    font-size: 15px;
+    margin-bottom: 24px;
+  }
+
+  .hero-btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+    row-gap: 28px;
+  }
+
+  .product-tabs {
+    gap: 24px;
+  }
+
+  .industry-feature {
+    padding: 24px 20px;
+    min-height: auto;
+  }
+
+  .feature-title {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .global-presence {
+    padding: 24px 20px;
+  }
+
+  .regional-offices {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .why-reasons {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .client-name {
+    flex: 1 1 42%;
+    font-size: 18px;
+  }
+
+  .resource-card {
+    padding: 24px 20px;
+    min-height: auto;
+  }
+
+  .enquiry-form {
+    padding: 24px 20px;
+  }
+
+  .form-row,
+  .quantity-options {
+    grid-template-columns: 1fr;
+  }
+
+  .submit-enquiry {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-submit-enquiry {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .footer-brand {
+    flex: 1 1 100%;
+    width: auto;
+  }
+
+  .footer-links-col {
+    flex: 1 1 42%;
+  }
+
+  .footer-legal {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .hero-card {
+    position: relative;
+    width: 100%;
+    border: 1px solid var(--color-border);
+    border-top: none;
+  }
+
+  .hero-media {
+    aspect-ratio: auto;
+    height: auto;
+  }
+
+  .hero-media img {
+    aspect-ratio: 754 / 574;
+  }
+
+  .btn-enquire {
+    width: auto;
+    height: 44px;
+    padding-inline: 16px;
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .brand-logo img {
+    width: 148px;
+    height: auto;
+  }
+}

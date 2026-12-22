@@ -1,0 +1,109 @@
+/* Why choose Cosign (Figma: 1440 x 426, padding 72px, gap 40px, #452166) */
+.why-choose {
+  width: 100%;
+  background-color: var(--color-brand);
+}
+
+.why-choose-inner {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 426px;
+  margin: 0 auto;
+  padding: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.why-intro {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+}
+
+.why-section-label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.why-marker {
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  background-color: #d2c6dd;
+  flex-shrink: 0;
+}
+
+.why-label-text {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #d2c6dd;
+  white-space: nowrap;
+}
+
+.why-heading {
+  flex: 0 1 860px;
+  max-width: 860px;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 44px;
+  line-height: 1.14;
+  letter-spacing: -1.8px;
+  color: #ffffff;
+}
+
+.why-reasons {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.why-reason {
+  padding: 28px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  border-top: 1px solid #78588f;
+}
+
+.reason-icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  color: #d2c6dd;
+  flex-shrink: 0;
+}
+
+.reason-title {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 24px;
+  color: #ffffff;
+}
+
+.reason-description {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #d2c6dd;
+}

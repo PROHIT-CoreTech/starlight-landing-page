@@ -1,0 +1,135 @@
+/* More from Cosign (Figma: 1440 x 490, padding 0 72px 96px, gap 32px) */
+.more-from-cosign {
+  width: 100%;
+  background-color: var(--color-bg);
+}
+
+.more-from-cosign-inner {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 490px;
+  margin: 0 auto;
+  padding: 0 72px 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.more-heading {
+  width: 100%;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 44px;
+  line-height: 1.14;
+  letter-spacing: -1.8px;
+  color: var(--color-text);
+}
+
+.more-cards {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.resource-card {
+  min-height: 267px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  background-color: var(--color-utility-bg);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.18s ease;
+}
+
+.resource-card:hover,
+.resource-card:focus-visible {
+  background-color: #eeecf0;
+}
+
+.resource-card:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: -2px;
+}
+
+.resource-category {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.resource-category-label {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 10px;
+  line-height: 12px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+
+.resource-icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  color: var(--color-brand);
+  flex-shrink: 0;
+}
+
+.resource-title {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.7px;
+  color: var(--color-text);
+}
+
+.resource-description {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-utility-text);
+}
+
+.resource-link-row {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.resource-link-label {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--color-brand);
+}
+
+.resource-arrow {
+  color: var(--color-brand);
+  flex-shrink: 0;
+}
+
+.resource-card:hover .resource-arrow,
+.resource-card:focus-visible .resource-arrow {
+  transform: translate(2px, -2px);
+}

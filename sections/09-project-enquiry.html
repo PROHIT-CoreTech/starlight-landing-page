@@ -1,0 +1,250 @@
+    <section class="project-enquiry" id="enquire" aria-label="Project enquiry">
+      <div class="project-enquiry-inner">
+        <div class="project-invitation">
+          <div class="industry-section-label">
+            <span class="brand-marker" aria-hidden="true"></span>
+            <span class="industry-label-text">Project enquiry</span>
+          </div>
+
+          <h2 class="enquiry-heading">
+            Start your signage<br />
+            project with us.
+          </h2>
+
+          <p class="enquiry-description">
+            Share a few details about your space and signage requirements. Our team
+            will review your brief and follow up with tailored recommendations.
+          </p>
+
+          <ol class="enquiry-process">
+            <li class="process-step">
+              <span class="step-number">01</span>
+              <span class="step-description">Share your project details</span>
+            </li>
+            <li class="process-step">
+              <span class="step-number">02</span>
+              <span class="step-description">Review tailored system options</span>
+            </li>
+            <li class="process-step">
+              <span class="step-number">03</span>
+              <span class="step-description">Receive a quote &amp; guidance</span>
+            </li>
+          </ol>
+
+          <div class="direct-contact">
+            <span class="contact-prompt">Prefer to talk directly?</span>
+            <a href="tel:+918000000000" class="direct-phone">+91 80 0000 0000</a>
+            <a href="mailto:info@cosign.in" class="direct-email">info@cosign.in</a>
+          </div>
+        </div>
+
+        <form class="enquiry-form" id="enquiry-form" novalidate>
+          <div class="form-heading">
+            <h3 class="form-title">Tell us about your project</h3>
+            <svg
+              class="form-heading-arrow"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M5 19L19 5M19 5H9M19 5V15"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+            </svg>
+          </div>
+
+          <div class="form-field">
+            <label for="enquiry-industry" class="field-label">Industry *</label>
+            <div class="select-wrapper">
+              <select
+                id="enquiry-industry"
+                name="industry"
+                class="field-input field-select"
+                aria-describedby="enquiry-industry-error"
+                required
+              >
+                <option value="" disabled selected>Select an industry</option>
+                <option value="Healthcare">Healthcare</option>
+                <option value="Education">Education</option>
+                <option value="Corporate Offices">Corporate Offices</option>
+                <option value="Transport & Airports">Transport &amp; Airports</option>
+                <option value="Banking">Banking</option>
+                <option value="Hospitality">Hospitality</option>
+                <option value="Government & Civic">Government &amp; Civic</option>
+                <option value="Retail">Retail</option>
+                <option value="Residential">Residential</option>
+              </select>
+              <svg
+                class="select-chevron"
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 6L8 10L12 6"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="square"
+                  stroke-linejoin="miter"
+                />
+              </svg>
+            </div>
+            <span class="field-error" id="enquiry-industry-error" role="alert"></span>
+          </div>
+
+          <fieldset class="sign-quantity-group">
+            <legend class="field-label">Estimated number of signs *</legend>
+            <div class="quantity-options">
+              <label class="quantity-option">
+                <input type="radio" name="sign-quantity" value="1-20" class="sr-only" />
+                <span class="selection-indicator" aria-hidden="true"></span>
+                <span class="quantity-label">1&ndash;20</span>
+              </label>
+
+              <label class="quantity-option is-selected">
+                <input type="radio" name="sign-quantity" value="20-100" class="sr-only" checked />
+                <span class="selection-indicator" aria-hidden="true"></span>
+                <span class="quantity-label">20&ndash;100</span>
+              </label>
+
+              <label class="quantity-option">
+                <input type="radio" name="sign-quantity" value="100+" class="sr-only" />
+                <span class="selection-indicator" aria-hidden="true"></span>
+                <span class="quantity-label">100+ signs</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="enquiry-name" class="field-label">Your name *</label>
+              <input
+                type="text"
+                id="enquiry-name"
+                name="name"
+                class="field-input"
+                placeholder="Full name"
+                autocomplete="name"
+                aria-describedby="enquiry-name-error"
+                required
+              />
+              <span class="field-error" id="enquiry-name-error" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="enquiry-phone" class="field-label">Phone number *</label>
+              <input
+                type="tel"
+                id="enquiry-phone"
+                name="phone"
+                class="field-input"
+                placeholder="+91"
+                autocomplete="tel"
+                aria-describedby="enquiry-phone-error"
+                required
+              />
+              <span class="field-error" id="enquiry-phone-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="enquiry-email" class="field-label">Email address *</label>
+              <input
+                type="email"
+                id="enquiry-email"
+                name="email"
+                class="field-input"
+                placeholder="you@company.com"
+                autocomplete="email"
+                aria-describedby="enquiry-email-error"
+                required
+              />
+              <span class="field-error" id="enquiry-email-error" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="enquiry-city" class="field-label">City *</label>
+              <input
+                type="text"
+                id="enquiry-city"
+                name="city"
+                class="field-input"
+                placeholder="Your city"
+                autocomplete="address-level2"
+                aria-describedby="enquiry-city-error"
+                required
+              />
+              <span class="field-error" id="enquiry-city-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="enquiry-brief" class="field-label">Project brief</label>
+            <textarea
+              id="enquiry-brief"
+              name="brief"
+              class="field-input field-textarea"
+              placeholder="Tell us about your space, timeline, or signage needs..."
+              maxlength="1000"
+              aria-describedby="enquiry-brief-error"
+            ></textarea>
+            <span class="field-error" id="enquiry-brief-error" role="alert"></span>
+          </div>
+
+          <div class="consent-field">
+            <label class="privacy-consent">
+              <input
+                type="checkbox"
+                id="enquiry-consent"
+                name="consent"
+                class="consent-input"
+                aria-describedby="enquiry-consent-error"
+                required
+              />
+              <span class="consent-checkbox" aria-hidden="true"></span>
+              <span class="consent-description">
+                I agree to the Privacy Policy and allow Cosign to contact me regarding this project enquiry.
+              </span>
+            </label>
+            <span class="field-error" id="enquiry-consent-error" role="alert"></span>
+          </div>
+
+          <div class="submit-enquiry">
+            <span class="required-note">* Required fields</span>
+            <button type="submit" class="btn-submit-enquiry">
+              <span>Send project enquiry</span>
+              <svg
+                class="btn-arrow"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5.83 14.17L14.17 5.83M14.17 5.83H6.67M14.17 5.83V13.33"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="square"
+                  stroke-linejoin="miter"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <p class="form-status" id="enquiry-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
