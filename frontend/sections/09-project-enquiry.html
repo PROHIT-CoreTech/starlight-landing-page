@@ -135,6 +135,7 @@
                 class="field-input"
                 placeholder="Full name"
                 autocomplete="name"
+                maxlength="100"
                 aria-describedby="enquiry-name-error"
                 required
               />
@@ -150,6 +151,7 @@
                 class="field-input"
                 placeholder="+91"
                 autocomplete="tel"
+                maxlength="25"
                 aria-describedby="enquiry-phone-error"
                 required
               />
@@ -167,6 +169,7 @@
                 class="field-input"
                 placeholder="you@company.com"
                 autocomplete="email"
+                maxlength="160"
                 aria-describedby="enquiry-email-error"
                 required
               />
@@ -182,6 +185,7 @@
                 class="field-input"
                 placeholder="Your city"
                 autocomplete="address-level2"
+                maxlength="100"
                 aria-describedby="enquiry-city-error"
                 required
               />
@@ -190,7 +194,10 @@
           </div>
 
           <div class="form-field">
-            <label for="enquiry-brief" class="field-label">Project brief</label>
+            <div class="brief-label-row">
+              <label for="enquiry-brief" class="field-label">Project brief</label>
+              <span class="brief-counter" id="enquiry-brief-counter">0 / 1000</span>
+            </div>
             <textarea
               id="enquiry-brief"
               name="brief"

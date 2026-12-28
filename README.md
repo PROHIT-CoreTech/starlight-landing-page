@@ -1,56 +1,84 @@
 # starlight-landing-page
 
-Static HTML, CSS, and JavaScript website (COSIGN Modular Sign Systems) structured cleanly by section.
+Dynamic full-stack repository for **Starlight Displays** — powered by **Supabase + Postgres** with a modular public website (`frontend/`), admin dashboard (`admin/`), and Node.js/Express API (`backend/`).
 
 ## Folder Structure
 
-```
+```text
 .
-├── index.html                  # Generated entry point (works via file:// or HTTP)
-├── build.ps1                   # Rebuilds index.html from sections/*.html
-├── assets/                     # Images and SVG graphics
-├── sections/                   # Standalone HTML partial for each section
-│   ├── 01-header.html          # Utility bar + main navbar
-│   ├── 02-hero.html            # Hero banner + brand credentials
-│   ├── 03-product-range.html   # Product range tabs + 8-card grid
-│   ├── 04-industries.html      # Interactive industries switcher
-│   ├── 05-about.html           # About Cosign + global presence map
-│   ├── 06-why-choose.html      # 4 value pillars
-│   ├── 07-clients.html         # 2-row client wordmark grid
-│   ├── 08-more-from-cosign.html# SignAgent, Lucoled & Downloads cards
-│   ├── 09-project-enquiry.html # Enquiry invitation + form
-│   └── 10-footer.html          # Directory, offices & legal footer
-├── css/                        # Modular stylesheet per section
-│   ├── colors.css              # Color palette tokens (Blue family, Red highlighter, White & Grey)
-│   ├── typography.css          # Font families, weights & type scale tokens
-│   ├── base.css                # Reset, layout container & helpers
-│   ├── header.css
-│   ├── hero.css
-│   ├── product-range.css
-│   ├── industries.css
-│   ├── about.css
-│   ├── why-choose.css
-│   ├── clients.css
-│   ├── more-from-cosign.css
-│   ├── project-enquiry.css
-│   ├── footer.css
-│   └── responsive.css          # Shared tablet & mobile breakpoints
-└── js/                         # Modular JavaScript per feature
-    ├── navigation.js           # Mobile menu + active nav state
-    ├── product-tabs.js         # Product category tab filtering
-    ├── industries.js           # Industry switcher
-    ├── enquiry-form.js         # Sign quantity selector + form validation
-    └── main.js                 # Initializes all modules on DOMContentLoaded
+├── frontend/                   # Public Starlight Displays website
+│   ├── index.html              # Generated entry point (works via file:// or HTTP)
+│   ├── build.ps1               # Rebuilds frontend/index.html from frontend/sections/*.html
+│   ├── assets/                 # Logos, product/industry photos, and world map SVG
+│   ├── sections/               # 10 standalone HTML partials
+│   ├── css/                    # colors.css, typography.css, base.css, section CSS
+│   └── js/                     # UI modules (enquiry form submits to /api/enquiries)
+│
+├── admin/                      # Admin panel (Supabase Auth + CRUD UI)
+│   ├── index.html              # Login, Dashboard, Products, Reviews, Gallery, Enquiries
+│   ├── css/admin.css           # Reuses frontend color & typography tokens
+│   └── js/admin.js             # Connected to backend /api/* endpoints
+│
+├── backend/                    # Node.js/Express + Supabase API
+│   ├── package.json
+│   ├── .env.example
+│   ├── supabase/
+│   │   ├── schema.sql          # Tables, RLS policies, admin_users & starlight-media bucket
+│   │   └── seed.sql            # Optional initial products, clients & hero/industry rows
+│   └── src/
+│       ├── server.js
+│       ├── config/
+│       │   ├── env.js
+│       │   └── supabase.js
+│       ├── middleware/
+│       │   ├── auth.middleware.js   # Verifies Supabase JWT + admin_users allowlist
+│       │   └── upload.middleware.js # PNG/JPEG/WebP, max 5 MB -> Supabase Storage
+│       ├── controllers/        # auth, products, reviews, gallery, enquiries
+│       └── routes/             # index, auth, products, reviews, gallery, enquiries
+│
+└── shared/
+    └── constants.js            # Shared API paths, categories & statuses
 ```
 
-## Editing & Rebuilding
+## Supabase + Postgres Setup
 
-- **Styles:** Edit any file inside `css/` directly — changes apply immediately on refresh.
-- **Scripts:** Edit any file inside `js/` directly — changes apply immediately on refresh.
-- **HTML sections:** Edit the matching file inside `sections/`, then run:
+1. **Create a Supabase project** at [supabase.com](https://supabase.com).
+2. Open **SQL Editor** and run:
+   - [`backend/supabase/schema.sql`](backend/supabase/schema.sql) — creates `admin_users`, `products`, `reviews`, `gallery_items`, `enquiries`, RLS policies, and the `starlight-media` Storage bucket.
+   - [`backend/supabase/seed.sql`](backend/supabase/seed.sql) *(optional)* — inserts the initial 8 products, 13 client slots, and hero/industry media rows.
+3. Create your first admin account in **Authentication → Users → Add user**, then grant admin rights in SQL Editor:
+
+   ```sql
+   insert into public.admin_users (user_id, email)
+   select id, email from auth.users where email = 'admin@starlightdisplays.in'
+   on conflict (user_id) do nothing;
+   ```
+
+4. Copy `backend/.env.example` to `backend/.env` and fill in your **Project Settings → API** credentials:
+   - `SUPABASE_URL`
+   - `SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY` *(backend only — never expose in `frontend/` or `admin/`)*
+5. Install & run the backend locally:
+
+   ```powershell
+   cd backend
+   npm install
+   npm run dev
+   ```
+
+6. Verify health endpoint: `http://localhost:5000/health` (check `"supabaseConfigured": true`).
+
+## Editing the Public Website
+
+- **Styles & Theme:** Edit `frontend/css/colors.css`, `frontend/css/typography.css`, or any section stylesheet.
+- **Scripts:** Edit files inside `frontend/js/`.
+- **HTML Sections:** Edit `frontend/sections/*.html`, then rebuild:
 
   ```powershell
-  .\build.ps1
+  powershell -ExecutionPolicy Bypass -File frontend\build.ps1
   ```
 
-  This regenerates `index.html` cleanly with no Node or npm dependency required.
+## Deployment Note
+
+- **Vercel (Public Site):** Set **Project Settings → General → Root Directory** to `frontend`.
+- **Backend API:** Deploy `backend/` to Render, Railway, or a VPS with `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `CORS_ORIGINS` set as environment variables.

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel &mdash; Starlight Displays</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../frontend/css/colors.css" />
+  <link rel="stylesheet" href="../frontend/css/typography.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <!-- Admin Sign-In View -->
+  <section class="admin-auth" id="admin-auth-view">
+    <form class="admin-login-card" id="admin-login-form">
+      <div class="admin-login-brand">
+        <span class="admin-login-title">Starlight Displays</span>
+        <span class="admin-login-sub">ADMIN LOGIN</span>
+      </div>
+      <p class="admin-login-note">Sign in with your Supabase admin account to manage products, reviews, gallery images, and enquiries.</p>
+
+      <label class="admin-field">
+        <span>Email</span>
+        <input type="email" id="login-email" required autocomplete="email" placeholder="admin@starlightdisplays.in" />
+      </label>
+
+      <label class="admin-field">
+        <span>Password</span>
+        <input type="password" id="login-password" required autocomplete="current-password" placeholder="Enter password" />
+      </label>
+
+      <button type="submit" class="admin-btn admin-btn-primary">Sign In</button>
+      <p class="admin-feedback" id="login-feedback" role="alert"></p>
+      <a href="../frontend/index.html" class="admin-auth-back">&larr; Back to Public Website</a>
+    </form>
+  </section>
+
+  <!-- Admin Dashboard Shell -->
+  <div class="admin-shell is-hidden" id="admin-app-view">
+    <aside class="admin-sidebar" aria-label="Admin navigation">
+      <div class="admin-brand">
+        <span class="admin-brand-mark">Starlight Displays</span>
+        <span class="admin-brand-sub">ADMIN PANEL</span>
+      </div>
+
+      <nav class="admin-nav">
+        <button type="button" class="admin-nav-item is-active" data-panel="dashboard">Dashboard</button>
+        <button type="button" class="admin-nav-item" data-panel="products">Products</button>
+        <button type="button" class="admin-nav-item" data-panel="reviews">Client Reviews</button>
+        <button type="button" class="admin-nav-item" data-panel="gallery">Photo Gallery</button>
+        <button type="button" class="admin-nav-item" data-panel="enquiries">Enquiries</button>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <span class="admin-user-email" id="admin-user-email"></span>
+        <button type="button" class="admin-logout-btn" id="admin-logout-btn">Sign Out</button>
+        <a href="../frontend/index.html" class="admin-back-link">&larr; View Public Site</a>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <h1 class="admin-page-title" id="admin-page-title">Dashboard</h1>
+        <span class="admin-status-badge" id="admin-api-badge">Checking API&hellip;</span>
+      </header>
+
+      <p class="admin-toast" id="admin-toast" role="status" aria-live="polite"></p>
+
+      <!-- Dashboard -->
+      <section class="admin-panel is-active" id="panel-dashboard">
+        <div class="admin-cards">
+          <div class="admin-card">
+            <span class="admin-card-label">Products</span>
+            <strong class="admin-card-value" id="count-products">&mdash;</strong>
+          </div>
+          <div class="admin-card">
+            <span class="admin-card-label">Client Reviews</span>
+            <strong class="admin-card-value" id="count-reviews">&mdash;</strong>
+          </div>
+          <div class="admin-card">
+            <span class="admin-card-label">Gallery Photos</span>
+            <strong class="admin-card-value" id="count-gallery">&mdash;</strong>
+          </div>
+          <div class="admin-card">
+            <span class="admin-card-label">New Enquiries</span>
+            <strong class="admin-card-value" id="count-enquiries">&mdash;</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products -->
+      <section class="admin-panel" id="panel-products">
+        <form class="admin-form" id="product-form" novalidate>
+          <input type="hidden" id="product-id" />
+          <h2 class="admin-form-title" id="product-form-title">Add Product</h2>
+          <div class="admin-form-grid">
+            <label class="admin-field">
+              <span>Title *</span>
+              <input type="text" id="product-title" required maxlength="100" placeholder="e.g. Module Plus Indoor" />
+            </label>
+            <label class="admin-field">
+              <span>Category *</span>
+              <select id="product-category" required>
+                <option value="architectural">Architectural Signage</option>
+                <option value="displays">Poster Frames &amp; Displays</option>
+                <option value="led">LED Modules &amp; Tools</option>
+              </select>
+            </label>
+            <label class="admin-field">
+              <span>Subtitle</span>
+              <input type="text" id="product-subtitle" maxlength="160" placeholder="e.g. Modular interior wayfinding" />
+            </label>
+            <label class="admin-field">
+              <span>Sort Order</span>
+              <input type="number" id="product-order" value="0" min="0" max="9999" step="1" />
+            </label>
+            <label class="admin-field">
+              <span>Upload Image (PNG/JPEG/WebP, max 5 MB)</span>
+              <input type="file" id="product-file" accept="image/png,image/jpeg,image/webp" />
+            </label>
+            <label class="admin-field">
+              <span>Or Image URL</span>
+              <input type="text" id="product-image-url" placeholder="https://... or assets/..." />
+            </label>
+          </div>
+          <div class="admin-form-actions">
+            <label class="admin-checkbox">
+              <input type="checkbox" id="product-published" checked />
+              <span>Published</span>
+            </label>
+            <div class="admin-btn-group">
+              <button type="button" class="admin-btn admin-btn-secondary" id="product-cancel">Reset</button>
+              <button type="submit" class="admin-btn admin-btn-primary">Save Product</button>
+            </div>
+          </div>
+        </form>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Order</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Client Reviews -->
+      <section class="admin-panel" id="panel-reviews">
+        <form class="admin-form" id="review-form" novalidate>
+          <input type="hidden" id="review-id" />
+          <h2 class="admin-form-title" id="review-form-title">Add Client / Review</h2>
+          <div class="admin-form-grid">
+            <label class="admin-field">
+              <span>Type</span>
+              <select id="review-type">
+                <option value="TESTIMONIAL">Testimonial</option>
+                <option value="WORDMARK">Client Wordmark / Logo</option>
+              </select>
+            </label>
+            <label class="admin-field">
+              <span>Name *</span>
+              <input type="text" id="review-name" required maxlength="100" placeholder="Client or contact name" />
+            </label>
+            <label class="admin-field">
+              <span>Company</span>
+              <input type="text" id="review-company" maxlength="120" placeholder="Company name" />
+            </label>
+            <label class="admin-field">
+              <span>Rating (1–5)</span>
+              <input type="number" id="review-rating" min="1" max="5" step="1" placeholder="5" />
+            </label>
+            <label class="admin-field admin-field-full">
+              <span>Quote (required for Testimonial, min 10 chars)</span>
+              <textarea id="review-quote" rows="2" maxlength="600" placeholder="Client feedback quote..."></textarea>
+            </label>
+            <label class="admin-field">
+              <span>Sort Order</span>
+              <input type="number" id="review-order" value="0" min="0" max="9999" step="1" />
+            </label>
+            <label class="admin-field">
+              <span>Upload Logo (optional)</span>
+              <input type="file" id="review-file" accept="image/png,image/jpeg,image/webp" />
+            </label>
+          </div>
+          <div class="admin-form-actions">
+            <label class="admin-checkbox">
+              <input type="checkbox" id="review-published" checked />
+              <span>Published</span>
+            </label>
+            <div class="admin-btn-group">
+              <button type="button" class="admin-btn admin-btn-secondary" id="review-cancel">Reset</button>
+              <button type="submit" class="admin-btn admin-btn-primary">Save Review</button>
+            </div>
+          </div>
+        </form>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Name</th>
+                <th>Company</th>
+                <th>Rating</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="reviews-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Photo Gallery -->
+      <section class="admin-panel" id="panel-gallery">
+        <form class="admin-form" id="gallery-form" novalidate>
+          <input type="hidden" id="gallery-id" />
+          <h2 class="admin-form-title" id="gallery-form-title">Add Gallery Photo</h2>
+          <div class="admin-form-grid">
+            <label class="admin-field">
+              <span>Section *</span>
+              <select id="gallery-section">
+                <option value="GALLERY">Photo Gallery</option>
+                <option value="HERO">Hero Banner</option>
+                <option value="INDUSTRY">Industry Showcase</option>
+              </select>
+            </label>
+            <label class="admin-field">
+              <span>Title *</span>
+              <input type="text" id="gallery-title" required maxlength="120" placeholder="Photo title" />
+            </label>
+            <label class="admin-field">
+              <span>Alt Text</span>
+              <input type="text" id="gallery-alt" maxlength="200" placeholder="Accessible description" />
+            </label>
+            <label class="admin-field">
+              <span>Sort Order</span>
+              <input type="number" id="gallery-order" value="0" min="0" max="9999" step="1" />
+            </label>
+            <label class="admin-field">
+              <span>Upload Image (PNG/JPEG/WebP, max 5 MB)</span>
+              <input type="file" id="gallery-file" accept="image/png,image/jpeg,image/webp" />
+            </label>
+            <label class="admin-field">
+              <span>Or Image URL</span>
+              <input type="text" id="gallery-image-url" placeholder="https://... or assets/..." />
+            </label>
+          </div>
+          <div class="admin-form-actions">
+            <label class="admin-checkbox">
+              <input type="checkbox" id="gallery-published" checked />
+              <span>Published</span>
+            </label>
+            <div class="admin-btn-group">
+              <button type="button" class="admin-btn admin-btn-secondary" id="gallery-cancel">Reset</button>
+              <button type="submit" class="admin-btn admin-btn-primary">Save Photo</button>
+            </div>
+          </div>
+        </form>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Preview</th>
+                <th>Section</th>
+                <th>Title</th>
+                <th>Order</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="gallery-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Enquiries -->
+      <section class="admin-panel" id="panel-enquiries">
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Name</th>
+                <th>Industry</th>
+                <th>Qty</th>
+                <th>Contact</th>
+                <th>City</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="enquiries-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../frontend/js/config.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</body>
+</html>

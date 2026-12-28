@@ -65,11 +65,13 @@ $mainHtml
   <!-- section: 10-footer.html -->
 $footer
 
+  <script src="js/config.js" defer></script>
   <script src="js/navigation.js" defer></script>
   <script src="js/product-tabs.js" defer></script>
   <script src="js/industries.js" defer></script>
   <script src="js/enquiry-form.js" defer></script>
   <script src="js/back-to-top.js" defer></script>
+  <script src="js/live-content.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

@@ -1162,7 +1162,7 @@
           <h2 class="clients-heading">Trusted by leading brands.</h2>
         </div>
 
-        <div class="client-wordmarks">
+        <div class="client-wordmarks" id="client-wordmarks">
           <div class="client-row">
             <span class="client-name">Client 01</span>
             <span class="client-name">Client 02</span>
@@ -1180,6 +1180,17 @@
             <span class="client-name">Client 12</span>
             <span class="client-name">Client 13</span>
           </div>
+        </div>
+
+        <div class="client-testimonials is-hidden" id="client-testimonials" aria-label="Client testimonials">
+          <div class="testimonials-header">
+            <div class="industry-section-label">
+              <span class="brand-marker" aria-hidden="true"></span>
+              <span class="industry-label-text">Client Reviews</span>
+            </div>
+            <h3 class="testimonials-heading">What our clients say.</h3>
+          </div>
+          <div class="testimonials-grid" id="testimonials-grid"></div>
         </div>
       </div>
     </section>
@@ -1358,6 +1369,14 @@
             </div>
           </a>
         </div>
+
+        <div class="project-gallery is-hidden" id="project-gallery" aria-label="Project gallery">
+          <div class="industry-section-label">
+            <span class="brand-marker" aria-hidden="true"></span>
+            <span class="industry-label-text">Project Gallery</span>
+          </div>
+          <div class="gallery-grid" id="gallery-grid"></div>
+        </div>
       </div>
     </section>
 
@@ -1500,6 +1519,7 @@
                 class="field-input"
                 placeholder="Full name"
                 autocomplete="name"
+                maxlength="100"
                 aria-describedby="enquiry-name-error"
                 required
               />
@@ -1515,6 +1535,7 @@
                 class="field-input"
                 placeholder="+91"
                 autocomplete="tel"
+                maxlength="25"
                 aria-describedby="enquiry-phone-error"
                 required
               />
@@ -1532,6 +1553,7 @@
                 class="field-input"
                 placeholder="you@company.com"
                 autocomplete="email"
+                maxlength="160"
                 aria-describedby="enquiry-email-error"
                 required
               />
@@ -1547,6 +1569,7 @@
                 class="field-input"
                 placeholder="Your city"
                 autocomplete="address-level2"
+                maxlength="100"
                 aria-describedby="enquiry-city-error"
                 required
               />
@@ -1555,7 +1578,10 @@
           </div>
 
           <div class="form-field">
-            <label for="enquiry-brief" class="field-label">Project brief</label>
+            <div class="brief-label-row">
+              <label for="enquiry-brief" class="field-label">Project brief</label>
+              <span class="brief-counter" id="enquiry-brief-counter">0 / 1000</span>
+            </div>
             <textarea
               id="enquiry-brief"
               name="brief"
@@ -1760,11 +1786,13 @@
   </button>
 
 
+  <script src="js/config.js" defer></script>
   <script src="js/navigation.js" defer></script>
   <script src="js/product-tabs.js" defer></script>
   <script src="js/industries.js" defer></script>
   <script src="js/enquiry-form.js" defer></script>
   <script src="js/back-to-top.js" defer></script>
+  <script src="js/live-content.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

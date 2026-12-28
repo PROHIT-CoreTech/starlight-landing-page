@@ -2,11 +2,10 @@ window.CosignModules = window.CosignModules || {};
 
 window.CosignModules.initProductTabs = function initProductTabs() {
   const productTabs = document.querySelectorAll(".product-tab");
-  const productCards = document.querySelectorAll(".product-card");
   const tabTargetLinks = document.querySelectorAll("[data-tab-target]");
   const productSection = document.getElementById("architectural-signage");
 
-  if (!productTabs.length || !productCards.length) return;
+  if (!productTabs.length) return;
 
   const activateCategory = (category, shouldFocus = false) => {
     let activeTab = null;
@@ -18,7 +17,8 @@ window.CosignModules.initProductTabs = function initProductTabs() {
       if (isActive) activeTab = item;
     });
 
-    productCards.forEach((card) => {
+    // Query live so dynamically loaded Supabase products filter seamlessly
+    document.querySelectorAll(".product-card").forEach((card) => {
       const categories = (card.dataset.categories || "").split(" ");
       const matches = categories.includes(category);
       card.classList.toggle("is-hidden", !matches);
@@ -28,6 +28,8 @@ window.CosignModules.initProductTabs = function initProductTabs() {
       activeTab.focus({ preventScroll: true });
     }
   };
+
+  window.CosignModules.activateProductCategory = activateCategory;
 
   productTabs.forEach((tab) => {
     tab.addEventListener("click", () => {

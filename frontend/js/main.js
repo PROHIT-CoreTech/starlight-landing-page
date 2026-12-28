@@ -6,4 +6,5 @@ document.addEventListener("DOMContentLoaded", () => {
   if (typeof modules.initIndustries === "function") modules.initIndustries();
   if (typeof modules.initEnquiryForm === "function") modules.initEnquiryForm();
   if (typeof modules.initBackToTop === "function") modules.initBackToTop();
+  if (typeof modules.initLiveContent === "function") modules.initLiveContent();
 });

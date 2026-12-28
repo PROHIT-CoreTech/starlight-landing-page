@@ -30,6 +30,7 @@ window.CosignModules.initEnquiryForm = function initEnquiryForm() {
       const value = el.value.trim();
       if (!value) return "Please enter your full name.";
       if (value.length < 2) return "Name must be at least 2 characters.";
+      if (value.length > 100) return "Name must be 100 characters or fewer.";
       if (!/^[a-zA-Z\s'.-]+$/.test(value)) {
         return "Name should contain only letters and basic punctuation.";
       }
@@ -59,6 +60,7 @@ window.CosignModules.initEnquiryForm = function initEnquiryForm() {
       const value = el.value.trim();
       if (!value) return "Please enter your city.";
       if (value.length < 2) return "City must be at least 2 characters.";
+      if (value.length > 100) return "City must be 100 characters or fewer.";
       return "";
     },
     "enquiry-brief": (el) => {
@@ -125,6 +127,18 @@ window.CosignModules.initEnquiryForm = function initEnquiryForm() {
     });
   });
 
+  const briefField = document.getElementById("enquiry-brief");
+  const briefCounter = document.getElementById("enquiry-brief-counter");
+  const updateBriefCounter = () => {
+    if (briefField && briefCounter) {
+      briefCounter.textContent = `${briefField.value.length} / 1000`;
+    }
+  };
+  if (briefField) {
+    briefField.addEventListener("input", updateBriefCounter);
+    updateBriefCounter();
+  }
+
   enquiryForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -160,20 +174,58 @@ window.CosignModules.initEnquiryForm = function initEnquiryForm() {
 
     const name = document.getElementById("enquiry-name").value.trim();
     const industry = document.getElementById("enquiry-industry").value;
+    const phone = document.getElementById("enquiry-phone").value.trim();
+    const email = document.getElementById("enquiry-email").value.trim();
+    const city = document.getElementById("enquiry-city").value.trim();
+    const brief = document.getElementById("enquiry-brief").value.trim();
     const selectedQty = enquiryForm.querySelector('input[name="sign-quantity"]:checked');
     const qtyLabel = selectedQty ? selectedQty.value : "20-100";
 
-    enquiryStatus.classList.remove("is-error");
-    enquiryStatus.textContent = `Thank you, ${name}. Your ${industry} enquiry (${qtyLabel} signs) has been validated and captured. Connect this form to your backend endpoint when deploying.`;
+    const apiBase = window.STARLIGHT_API_BASE || "/api";
 
-    enquiryForm.reset();
-    touched.clear();
+    const submitBtn = enquiryForm.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
 
-    Object.keys(validators).forEach((id) => {
-      const field = document.getElementById(id);
-      if (field) setFieldError(field, "");
-    });
+    (async () => {
+      try {
+        const response = await fetch(`${apiBase}/enquiries`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            industry,
+            sign_quantity: qtyLabel,
+            name,
+            phone,
+            email,
+            city,
+            brief,
+            consent: true,
+          }),
+        });
 
-    syncQuantitySelection();
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(payload.error || "Unable to submit enquiry right now.");
+        }
+
+        enquiryStatus.classList.remove("is-error");
+        enquiryStatus.textContent = `Thank you, ${name}. Your ${industry} enquiry (${qtyLabel} signs) has been saved. Our team will reach out shortly.`;
+
+        // Only clear the form after a confirmed save
+        enquiryForm.reset();
+        updateBriefCounter();
+        touched.clear();
+        Object.keys(validators).forEach((id) => {
+          const field = document.getElementById(id);
+          if (field) setFieldError(field, "");
+        });
+        syncQuantitySelection();
+      } catch (err) {
+        enquiryStatus.classList.add("is-error");
+        enquiryStatus.textContent = `Could not submit your enquiry right now (${err.message}). Your details are still here — please try again.`;
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    })();
   });
 };
